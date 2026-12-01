@@ -40,7 +40,7 @@ Add me to the Associates page of the Far Fetched website, then open a pull reque
 9. LinkedIn URL and website URL (optional).
 
 ## Rules
-- Add **one** new entry at the end of the `people` or `businesses` list. Don't edit, reorder or remove any other entry, including entries marked `sample: true`.
+- Add **one** new entry at the end of the `people` or `businesses` list. Don't edit, reorder or remove any other entry. If the list is still empty (`people: []`), replace the `[]` with your entry as the first item.
 - Leave out any field I don't give you. Never invent details, claims or links.
 - Headshots:
   - Save as `docs/assets/associates/<name-slug>.jpg` (or `.webp`): at least 600px wide, under about 400 KB. Resize or compress if needed and tell me what you changed.
@@ -57,7 +57,10 @@ Add me to the Associates page of the Far Fetched website, then open a pull reque
 - If Ruby and Bundler are installed, run `bundle install`, then `bundle exec jekyll serve --source docs` from the repo root. Open http://127.0.0.1:4000/associates/ and check my entry on a desktop-width window and a phone-width window. If you can't run it, say so in the PR.
 
 ## Pull request
-- Target `feature/associates-page` in `far-fetched-labs/farfetched-website`. Don't target `main`, and don't target any other repository.
+- The PR must merge into the associates branch, `feature/associates-page`, in `far-fetched-labs/farfetched-website`. Never target `main`: `main` is the live site, and only Jesse merges into it. Don't target any other repository either, including a fork.
+- Set the base explicitly; don't rely on defaults. With the GitHub CLI:
+  `gh pr create --repo far-fetched-labs/farfetched-website --base feature/associates-page --title "Add <Name> to associates"`
+- After opening it, confirm the base: `gh pr view --repo far-fetched-labs/farfetched-website --json baseRefName` must print `feature/associates-page`. If it doesn't, change it with `gh pr edit <number> --repo far-fetched-labs/farfetched-website --base feature/associates-page`.
 - Title: `Add <Name> to associates`
 - Body: the entry exactly as it will appear, plus any image changes you made.
 - Tell me the PR link when it's open.
@@ -86,10 +89,10 @@ Add me to the Associates page of the Far Fetched website, then open a pull reque
    ```
 
 4. Optional: preview the site by running `bundle install` and then `bundle exec jekyll serve --source docs`, and open http://127.0.0.1:4000/associates/.
-5. Open a pull request into `feature/associates-page`, titled `Add <Your Name> to associates`.
+5. Open a pull request into `feature/associates-page` (not `main`), titled `Add <Your Name> to associates`. On GitHub, check that the "base" dropdown says `feature/associates-page` before you click **Create pull request**.
 
 ## What happens next
 
-Jesse reviews your pull request and may suggest changes to the wording. Once he approves it, it merges here. Jesse then copies the approved entries into the main site repository and publishes them to www.farfetched.ltd.
+Jesse reviews your pull request and may suggest changes to the wording. Once he approves it, it merges into `feature/associates-page`, the associates branch. That branch collects the approved entries. Jesse reviews it as a whole, then merges it into `main`, which publishes it to www.farfetched.ltd. Your entry goes live at that point, not when your pull request merges.
 
 Questions: [info@farfetched.ltd](mailto:info@farfetched.ltd)
